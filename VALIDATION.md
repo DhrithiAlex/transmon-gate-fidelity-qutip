@@ -11,3 +11,7 @@ python -m unittest discover -s tests -v
 ```
 
 Validation is conditional on the mathematical model and test set; not hardware validation or independent peer review. Historical outputs from the old version are superseded.
+
+## GitHub Actions backend verification
+
+The complete second test run passed **5/5 tests, with no skips**, including SciPy–QuTiP channel-output parity for both X and H gates at the tested T1/T2 values (absolute tolerance 2e-8). The first run without QuTiP passed four core tests and skipped the optional backend check. The runner installed QuTiP 5.4.0 and SciPy 1.18.1 for the second run. [CI evidence](https://github.com/DhrithiAlex/transmon-gate-fidelity-qutip/actions/runs/51354802190) (tested commit `ffeb25656fb50bd766e493a29cf01659850d279b`). This confirms software parity for the tested cases, not device fidelity or hardware verification.
