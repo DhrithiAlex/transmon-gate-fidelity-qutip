@@ -1,30 +1,7 @@
-# Transmon Single-Qubit Gate Fidelity under T1/T2 Decoherence
+# Single-qubit transmon gate fidelity
 
-**Simulation of driven transmon qubits as open quantum systems using the Lindblad master equation in QuTiP.**
+A synthetic two-level rotating-frame Lindblad model for X and Hadamard pulses. No leakage levels or hardware calibration data are included. Times are ns. Relaxation uses sqrt(1/T1) sigma_minus, pure dephasing uses sqrt(gamma_phi/2) Z with gamma_phi=1/T2−1/(2T1); require 0<T2≤2T1. The propagator is computed by a 4×4 Liouvillian exponential in SciPy; optional QuTiP mesolve provides an independent backend.
 
-![Fidelity Heatmap](figures/fidelity_heatmap.png)
+Average gate fidelity is the mean overlap of the six Pauli eigenstate outputs with ideal outputs. These states form a qubit projective 2-design. This quantity is already the Haar average; it must not be converted again from entanglement fidelity. The old four-probe calculation and old figures are superseded.
 
-## Overview
-
-This project models a driven superconducting **transmon qubit** under realistic decoherence (energy relaxation $T_1$ and dephasing $T_2$) and computes the **average gate fidelity** for single-qubit gates (X and Hadamard) across a wide range of coherence times.
-
-It demonstrates how gate performance degrades with finite coherence times and visualizes the fidelity landscape in the $(T_1, T_2)$ plane.
-
-## Features
-
-- Accurate Lindblad master equation simulation with QuTiP
-- Realistic drive Hamiltonians for X and Hadamard gates
-- Process tomography using 4 probe states
-- 2D fidelity heatmap across $(T_1, T_2)$ parameter space
-- Error scaling analysis
-- Clean, modular, and well-documented code
-
-## Installation
-
-```bash
-git clone https://github.com/DhrithiAlex/transmon-gate-fidelity-qutip.git
-cd transmon-gate-fidelity-qutip
-
-pip install -e .
-
-
+Install `python -m pip install -e .`; run `transmon-fidelity` and `python -m unittest discover -s tests -v`. For the QuTiP parity check install `python -m pip install -e '.[qutip]'`. The tests cover ideal gates, replacement and depolarizing limits, analytic idle T1/T2 decay and CPTP behavior. QuTiP parity requires optional dependency. No claim of device accuracy beyond the stated model.

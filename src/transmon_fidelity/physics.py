@@ -1,39 +1,22 @@
 import numpy as np
-import qutip as qt
-from qutip import basis, ket2dm, sigmax, sigmaz, Qobj
+GATE_DURATION_X=20.0
+GATE_DURATION_H=30.0
+X=np.array([[0,1],[1,0]],complex)
+Z=np.diag([1.,-1.]).astype(complex)
+SM=np.array([[0,1],[0,0]],complex)
 
-OMEGA_Q = 2 * np.pi * 5.0  # 5 GHz
+def collapse_ops(T1,T2):
+    '''Rates in inverse ns; coherence decay = 1/(2 T1)+gamma_phi.'''
+    if T1<=0 or T2<=0 or np.isnan(T1) or np.isnan(T2) or 1/T2<1/(2*T1)-1e-15:
+        raise ValueError("require T1,T2>0 and T2<=2*T1")
+    gamma1=1/T1;gamma_phi=max(1/T2-gamma1/2,0.)
+    return [np.sqrt(gamma1)*SM,np.sqrt(gamma_phi/2)*Z]
 
-GATE_DURATION_X = 20.0
-GATE_DURATION_H = 30.0
+def ideal_unitary(gate):
+    if gate=="X":return X
+    if gate=="H":return (X+Z)/np.sqrt(2)
+    raise ValueError("gate must be X or H")
 
-def collapse_ops(T1: float, T2: float) -> list[Qobj]:
-    """Return Lindblad collapse operators for T1 and T2."""
-    sm = qt.destroy(2)
-    gamma1 = 1.0 / T1
-    gamma_phi = max(1.0/T2 - 1.0/(2.0*T1), 0.0)
-
-    c_ops = [np.sqrt(gamma1) * sm]
-    if gamma_phi > 0:
-        c_ops.append(np.sqrt(gamma_phi) * sigmaz() / 2.0)
-    return c_ops
-
-
-def drive_hamiltonian(gate: str, duration: float) -> Qobj:
-    """Drive Hamiltonian in rotating frame."""
-    omega_drive = np.pi / duration
-
-    if gate == 'X':
-        return omega_drive * sigmax() / 2.0
-    elif gate == 'H':
-        axis = (sigmax() + sigmaz()) / (2.0 * np.sqrt(2.0))
-        return omega_drive * axis
-    else:
-        raise ValueError("Gate must be 'X' or 'H'")
-
-
-IDEAL_X = qt.sigmax()
-IDEAL_H = Qobj([[1, 1], [1, -1]]) / np.sqrt(2)
-
-def ideal_unitary(gate: str) -> Qobj:
-    return IDEAL_X if gate == 'X' else IDEAL_H
+def drive_hamiltonian(gate,duration):
+    if duration<=0:raise ValueError("positive duration required")
+    return np.pi*ideal_unitary(gate)/(2*duration)

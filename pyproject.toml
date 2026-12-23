@@ -8,10 +8,13 @@ license = {text = "MIT"}
 authors = [{name = "Dhrithi Maria"}]
 
 dependencies = [
-    "qutip>=5.0",
+    "scipy>=1.11",
     "numpy>=1.21",
     "matplotlib>=3.5",
 ]
 
 [project.scripts]
-transmon-fidelity = "scripts.run_fidelity:main"
+transmon-fidelity = "transmon_fidelity.main:main"
+
+[project.optional-dependencies]
+qutip = ["qutip>=5.0"]
