@@ -34,12 +34,12 @@ def main():
                     F[i, j] = average_gate_fidelity(gate, T1, T2)
         plot_fidelity_heatmap(F, T1_vals, T2_vals, gate, ax)
 
-    plt.suptitle('Average Gate Fidelity across $(T_1, T_2)$ plane\nTransmon qubit — Lindblad master equation (SciPy)', 
+    plt.suptitle('Model average gate infidelity across $(T_1, T_2)$ plane\nTransmon qubit — Lindblad master equation (SciPy)', 
                  fontsize=14, y=1.02)
     plt.tight_layout()
     Path('figures').mkdir(exist_ok=True)
-    plt.savefig('figures/fidelity_heatmap_verified.png', dpi=200, bbox_inches='tight')
-    print("\n✅ Saved: figures/fidelity_heatmap_verified.png")
+    plt.savefig('figures/fidelity_heatmap.png', dpi=200, bbox_inches='tight')
+    print("\n✅ Saved: figures/fidelity_heatmap.png")
     plt.close(fig)
 
     print("\nSimulation completed successfully!")

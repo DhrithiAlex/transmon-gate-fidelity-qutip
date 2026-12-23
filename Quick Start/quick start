@@ -1,5 +1,9 @@
-# Run the full simulation
-transmon-fidelity
+Browser demo (offline):
+  Open demo/index.html, or run python -m http.server 8765 --directory demo
 
-# or
-python scripts/run_fidelity.py
+Python model:
+  python -m pip install -e .
+  transmon-fidelity
+  python -m unittest discover -s tests -v
+
+See README.md for pinned dependencies, independent verification, and optional QuTiP.

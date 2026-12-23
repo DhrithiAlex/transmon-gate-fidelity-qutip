@@ -8,5 +8,5 @@ def six_state_average(unitary,output_states):
     vals=[np.trace(unitary@rho@unitary.conj().T@out).real for rho,out in zip(PROBE_STATES,output_states)]
     return float(np.mean(vals))
 
-def average_gate_fidelity(gate,T1,T2,backend="scipy"):
-    return six_state_average(ideal_unitary(gate),simulate_channel(gate,T1,T2,backend=backend))
+def average_gate_fidelity(gate,T1,T2,backend="scipy",duration=None):
+    return six_state_average(ideal_unitary(gate),simulate_channel(gate,T1,T2,backend=backend,duration=duration))

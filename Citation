@@ -1,6 +1,7 @@
-@misc{transmon-gate-fidelity,
-  author = {Dhrithi Maria},
-  title = {Transmon Single-Qubit Gate Fidelity under T1/T2 Decoherence},
+@software{transmon-gate-fidelity,
+  author = {Maria, Dhrithi},
+  title = {Transmon Gate Fidelity Lab},
+  version = {0.2.0},
   year = {2026},
   url = {https://github.com/DhrithiAlex/transmon-gate-fidelity-qutip}
 }

@@ -1,7 +1,7 @@
 [project]
 name = "transmon-gate-fidelity"
-version = "0.1.0"
-description = "Simulation of single-qubit gate fidelity for transmon under T1/T2 decoherence using QuTiP"
+version = "0.2.0"
+description = "Two-level transmon gate fidelity under Lindblad relaxation and dephasing"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}

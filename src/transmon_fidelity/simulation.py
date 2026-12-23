@@ -13,8 +13,8 @@ def generator(H,c_ops):
         L+=np.kron(c.conj(),c)-(np.kron(I,a)+np.kron(a.T,I))/2
     return L
 
-def simulate_channel(gate,T1,T2,n_steps=200,backend="scipy"):
-    duration=GATE_DURATION_X if gate=="X" else GATE_DURATION_H
+def simulate_channel(gate,T1,T2,n_steps=200,backend="scipy",duration=None):
+    if duration is None:duration=GATE_DURATION_X if gate=="X" else GATE_DURATION_H
     H=drive_hamiltonian(gate,duration);cs=collapse_ops(T1,T2)
     if backend=="scipy":
         S=expm(duration*generator(H,cs))

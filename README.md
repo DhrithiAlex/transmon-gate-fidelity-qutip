@@ -1,7 +1,61 @@
-# Single-qubit transmon gate fidelity
+# Transmon Gate Fidelity Lab
 
-A synthetic two-level rotating-frame Lindblad model for X and Hadamard pulses. No leakage levels or hardware calibration data are included. Times are ns. Relaxation uses sqrt(1/T1) sigma_minus, pure dephasing uses sqrt(gamma_phi/2) Z with gamma_phi=1/T2−1/(2T1); require 0<T2≤2T1. The propagator is computed by a 4×4 Liouvillian exponential in SciPy; optional QuTiP mesolve provides an independent backend.
+![Model-generated cover showing decoherence-limited X-gate infidelity over relaxation and coherence times](assets/transmon-cover.png)
 
-Average gate fidelity is the mean overlap of the six Pauli eigenstate outputs with ideal outputs. These states form a qubit projective 2-design. This quantity is already the Haar average; it must not be converted again from entanglement fidelity. The old four-probe calculation and old figures are superseded.
+A reproducible, interactive simulation of single-qubit transmon gate fidelity under relaxation and pure dephasing. The project translates a two-level Lindblad model into both a Python scientific implementation and a dependency-free browser simulator.
 
-Install `python -m pip install -e .`; run `transmon-fidelity` and `python -m unittest discover -s tests -v`. For the QuTiP parity check install `python -m pip install -e '.[qutip]'`. The tests cover ideal gates, replacement and depolarizing limits, analytic idle T1/T2 decay and CPTP behavior. QuTiP parity requires optional dependency. No claim of device accuracy beyond the stated model.
+**Scope:** synthetic, decoherence-limited model. No laboratory data, hardware calibration, multilevel leakage or experimentally measured fidelity.
+
+## Explore the model
+
+Open [demo/index.html](demo/index.html) from a local checkout, or start a local static server:
+
+```bash
+python -m http.server 8765 --directory demo
+```
+
+Navigate to <http://localhost:8765>. No external APIs, dependencies or accounts are needed for the browser demo (the server merely serves files).
+
+- Compare X and Hadamard target gates.
+- Vary pulse duration, T₁ and T₂ while respecting T₂ ≤ 2T₁.
+- Inspect ideal and dissipative Bloch trajectories, state-resolved overlaps and the exact average infidelity vs duration.
+- Compare with the first-order short-time approximation and export the complete numerical run as JSON.
+
+The drive is rescaled when pulse duration changes. Time units are explicit (µs for coherence times, ns for pulses). The simulator is not deployed publicly yet; the local HTML is the executable companion.
+
+## Mathematical foundations and results
+
+[Full derivation, model assumptions and references](docs/MATHEMATICS.md) · [Verification record](VALIDATION.md) · [Cross-language numerical results](docs/browser_verification.json)
+
+The Python engine uses the complex 4×4 column-major Liouvillian exponential. The browser independently implements the real affine Bloch propagator, including the relaxation-induced translation. Six Pauli eigenstate overlaps exactly reproduce the Haar average for this trace-preserving qubit channel.
+
+Representative parameters: T₁ = 50 µs, T₂ = 80 µs.
+
+| Target | Pulse duration | Model average fidelity | Model infidelity |
+|---|---:|---:|---:|
+| X | 20 ns | 99.985002% | 1.49977 × 10⁻⁴ |
+| Hadamard | 30 ns | 99.977505% | 2.24948 × 10⁻⁴ |
+
+These are computed model values, not measurements. Comparing the two gates at different durations does not establish that one gate is intrinsically more accurate.
+
+## Reproduce
+
+Python 3.12 and Node.js 20+ are recommended. The local verification used NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8 and Node.js 24.
+
+```bash
+python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+python -m pip install -e . --no-deps
+python -m unittest discover -s tests -v
+node --test tests/browser_model.test.cjs
+python scripts/verify_browser_model.py
+python scripts/make_cover.py
+transmon-fidelity
+```
+
+For the independent QuTiP parity check, additionally install the optional backend with `python -m pip install -e '.[qutip]'` and rerun the Python suite. See the CI evidence in VALIDATION.md. The cover is generated from the scientific model; it is not a stock illustration. To generate a single self-contained offline HTML file, use `python scripts/build_standalone.py transmon-lab.html`. The current CI includes the optional Chromium smoke test. The software is MIT-licensed (see LICENSE).
+
+## Scientific boundaries
+
+The transmon is approximated by a driven two-level system with zero-temperature Markovian relaxation and pure dephasing. Real-device accuracy requires finite-anharmonicity/leakage modelling, calibrated control pulses, thermal populations, noise characterization and experimental validation. This is an implementation of established physics, not a claim of a novel fidelity theorem. Generative AI assistance was used in code, documentation and numerical review.
+
+**Author:** Dhrithi Maria
