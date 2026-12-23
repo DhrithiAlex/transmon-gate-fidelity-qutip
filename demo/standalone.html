@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Dhrithi Maria
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmon Gate Fidelity Lab</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#627382;--accent:#0b7777;--navy:#102d41;--line:#dce4e7;--bg:#f4f7f8;--x:#2774b8;--y:#c37527;--z:#07867e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--navy);color:#fff;padding:27px max(24px,calc((100vw - 1200px)/2)) 33px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:11px;font-weight:650;letter-spacing:1.9px;color:#b8d7dc}.version{font-size:12px;color:#b8d7dc;border:1px solid #547786;padding:4px 10px;border-radius:4px}h1{font-size:clamp(30px,5vw,46px);margin:18px 0 5px;line-height:1.12;letter-spacing:-1.6px}header p{max-width:780px;color:#c9dce1;margin:7px 0 0;font-size:16px}main{max-width:1250px;margin:0 auto;padding:24px}.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:20px;box-shadow:0 2px 6px #19374608}.controls{position:sticky;top:15px}.card h2{font-size:17px;margin:0 0 8px;letter-spacing:-.25px}.card p{margin:0 0 12px;color:var(--muted);font-size:13px}.controls label{display:flex;justify-content:space-between;font-size:13px;font-weight:650;margin:17px 0 6px}.controls label span{font-weight:400;color:var(--muted)}input,select,button{font:inherit}input,select{width:100%;height:43px;border:1px solid #becdd3;border-radius:6px;color:var(--ink);padding:9px 10px;background:white}input:focus,select:focus,button:focus-visible{outline:2px solid #087c86;outline-offset:2px}.constraint{font-size:12px;color:var(--muted);margin:7px 0 3px}button{cursor:pointer;border-radius:6px;font-weight:650;min-height:42px;padding:8px 14px}.primary{background:var(--accent);color:white;border:1px solid var(--accent);width:100%;margin-top:19px}.primary:hover{background:#096565}.secondary{background:white;border:1px solid #c9d7db;color:var(--ink)}.controls .secondary{width:100%;margin-top:8px}.controls .small{margin:14px 0 0;font-size:12px}.results{min-width:0;display:grid;gap:16px}#status{font-size:12px;color:#526775;padding:1px 3px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{padding:16px;min-width:0}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:650}.metric strong{display:block;font-size:clamp(19px,2.4vw,27px);letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin:5px 0;color:var(--navy);overflow-wrap:anywhere}.metric small{font-size:11px;color:var(--muted)}.figure canvas{width:100%;display:block;max-width:100%;height:250px}.figure #sweep{height:230px}.legend{display:flex;flex-wrap:wrap;gap:8px 17px;color:var(--muted);font-size:12px;padding-top:6px}.legend .x{color:var(--x)}.legend .y{color:var(--y)}.legend .z{color:var(--z)}.tablehead{display:flex;justify-content:space-between;align-items:center;gap:12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}th{font-size:12px;background:#f4f7f8;color:var(--muted)}td:last-child,th:last-child{text-align:right}#error{background:#fff2ef;color:#a03928;padding:10px;border-radius:6px;font-size:13px;margin-top:12px}.theory{margin-top:20px}.theory p:last-child{margin-bottom:0}footer{max-width:1250px;margin:auto;padding:0 24px 24px;color:var(--muted);font-size:12px}button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:850px){.workspace{grid-template-columns:1fr}.controls{position:static}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:490px){main{padding:12px}header{padding:20px 16px}.metrics{grid-template-columns:1fr}.metric{display:grid;grid-template-columns:1fr 1fr;align-items:center}.metric strong{text-align:right}.metric small{grid-column:1/-1}.card{padding:14px}.tablehead{align-items:flex-start}.topline{flex-wrap:wrap}.figure canvas{height:220px}}
+
+</style>
+
+</head>
+<body><noscript><div style="padding:18px;background:#ffe4ae;color:#332400">This preview cannot execute the model. Open the hosted lab in a JavaScript-enabled browser.</div></noscript>
+<header><div class="topline"><span class="brand">QUANTUM CONTROL / COMPUTATIONAL LAB</span><span class="version">Model v0.2.1</span></div>
+<h1>Transmon Gate Fidelity</h1><p>Explore relaxation, dephasing and driven single-qubit gate errors in a two-level Lindblad model.</p></header>
+<main>
+<section class="workspace">
+<aside class="card controls"><h2>Pulse &amp; coherence</h2>
+<form id="settings">
+<label for="gate">Target gate</label><select id="gate"><option value="X">X · π rotation</option><option value="H">Hadamard · π about (X+Z)/√2</option></select>
+<label for="duration">Pulse duration <span>ns</span></label><input id="duration" type="number" min="1" max="1000" step="any" value="20" required>
+<label for="t1">Relaxation time T₁ <span>µs</span></label><input id="t1" type="number" min=".01" max="1000" step="any" value="50" required>
+<label for="t2">Coherence time T₂ <span>µs</span></label><input id="t2" type="number" min=".01" max="1000" step="any" value="80" required>
+<div class="constraint">Physical constraint: 0 &lt; T₂ ≤ 2T₁</div>
+<label for="probe">Initial state for trajectory</label><select id="probe"><option value="4">|0⟩ · +Z</option><option value="5">|1⟩ · −Z</option><option value="0">|+⟩ · +X</option><option value="1">|−⟩ · −X</option><option value="2">|+i⟩ · +Y</option><option value="3">|−i⟩ · −Y</option></select>
+<div id="error" role="alert" hidden></div>
+<button class="primary" id="run" type="submit" disabled>Run simulation</button><button type="button" class="secondary" id="reset">Reset defaults</button>
+</form>
+<p class="small">Durations rescale the drive to implement the same ideal π rotation. Coherence times are model inputs, not device measurements.</p>
+</aside>
+<div class="results">
+<div id="status" role="status" aria-live="polite">Starting JavaScript engine… If this message stays here, open the hosted lab in a browser with JavaScript enabled.</div>
+<div class="metrics">
+<div class="card metric"><span>Average gate fidelity</span><strong id="fidelity">—</strong><small>Six-state / Haar average</small></div>
+<div class="card metric"><span>Average infidelity</span><strong id="infidelity">—</strong><small>1 − F<sub>avg</sub></small></div>
+<div class="card metric"><span>Pure dephasing rate</span><strong id="gamma">—</strong><small>µs⁻¹</small></div>
+</div>
+<div class="card figure"><div class="figure-title"><div><h2>Driven Bloch trajectory</h2><p>Noisy states along the selected pulse; dashed lines indicate the ideal rotation.</p></div></div><canvas id="trajectory" height="250" role="img" aria-label="Bloch x y z components versus pulse time"></canvas><div class="legend"><span class="x">● X</span><span class="y">● Y</span><span class="z">● Z</span><span>– – ideal</span></div></div>
+<div class="card figure"><h2>Decoherence-limited error vs pulse duration</h2><p>Same target gate, fixed T₁ and T₂; changing pulse length changes drive strength.</p><canvas id="sweep" height="230" role="img" aria-label="Average infidelity versus pulse duration"></canvas><div class="legend"><span class="z">● Exact propagator</span><span class="y">– – First-order short-time approximation</span></div></div>
+<div class="card"><div class="tablehead"><h2>Six-state fidelity</h2><button id="export" class="secondary" type="button" disabled>Export JSON</button></div><div class="tablewrap"><table><thead><tr><th>Probe</th><th>Output overlap</th></tr></thead><tbody id="probes"></tbody></table></div></div>
+</div></section>
+<section class="card theory"><h2>Model scope</h2><p>The calculation evolves a qubit density operator under a constant rotating-frame Hamiltonian, energy relaxation and Markovian pure dephasing. It evaluates the full affine Bloch propagator via a matrix exponential and averages the six Pauli eigenstate overlaps. See the repository's mathematical derivation and independent SciPy verification.</p><p><strong>Not a hardware prediction:</strong> leakage, anharmonicity, control imperfections, thermal excitation, non-Markovian noise and calibration uncertainty are excluded. The short-time approximation is only a comparison, not a bound for longer pulses.</p></section>
+</main><footer>Transmon Gate Fidelity · Synthetic computational demonstration · Dhrithi Maria</footer>
+<script>
+/* Real affine Bloch propagator, no external dependencies. Node and browser. */
+(function(root,factory){
+  const api=factory();
+  if (typeof module==='object' && module.exports) module.exports=api;
+  else root.TransmonModel=api;
+})(typeof globalThis==='undefined'?this:globalThis,function(){
+  'use strict';
+  const dim=4, I=()=>Array.from({length:dim},(_,i)=>Array.from({length:dim},(_,j)=>+(i===j)));
+  const scale=(A,s)=>A.map(r=>r.map(x=>s*x));
+  const add=(A,B)=>A.map((r,i)=>r.map((v,j)=>v+B[i][j]));
+  const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));
+  const norm=A=>Math.max(...A.map(r=>r.reduce((s,x)=>s+Math.abs(x),0)));
+  function expm(A){
+    // Scaling & squaring with Taylor series: scale infinity norm to <= 1/2.
+    const n=norm(A);
+    if(!Number.isFinite(n))throw Error('Nonfinite generator');
+    const squarings=Math.max(0,Math.ceil(Math.log2(n/0.5)));
+    const B=scale(A,2**(-squarings));
+    let E=I(), term=I(), converged=false;
+    for(let k=1;k<=64;k++){
+      term=scale(mul(term,B),1/k); E=add(E,term);
+      if(norm(term)<2e-17){converged=true;break;}
+    }
+    if(!converged)throw Error('Matrix exponential did not converge');
+    for(let k=0;k<squarings;k++) E=mul(E,E);
+    return E;
+  }
+  function validate(p){
+    if(!['X','H'].includes(p.gate))throw Error('Choose X or H.');
+    for(const k of ['t1','t2','duration']){
+      if(typeof p[k]!=='number'||!Number.isFinite(p[k]))throw Error('All times must be finite.');
+    }
+    if(p.t1<0.01||p.t1>1000||p.t2<0.01||p.t2>1000)throw Error('T₁ and T₂ must be 0.01–1000 µs.');
+    if(p.duration<1||p.duration>1000)throw Error('Pulse duration must be 1–1000 ns.');
+    if(p.t2>2*p.t1)throw Error('Physical constraint: T₂ ≤ 2T₁.');
+  }
+  function axis(gate){return gate==='X'?[1,0,0]:[Math.SQRT1_2,0,Math.SQRT1_2];}
+  function generator(p){
+    validate(p);
+    const [nx,,nz]=axis(p.gate), w=Math.PI/p.duration, g1=1/(1000*p.t1), g2=1/(1000*p.t2);
+    return [[-g2,-w*nz,0,0],[w*nz,-g2,-w*nx,0],[0,w*nx,-g1,g1],[0,0,0,0]];
+  }
+  function propagate(p,t=p.duration){
+    if(!Number.isFinite(t)||t<0||t>p.duration)throw Error('Time outside pulse.');
+    return expm(scale(generator(p),t));
+  }
+  function apply(E,r){return E.slice(0,3).map(row=>row[3]+row.slice(0,3).reduce((s,v,j)=>s+v*r[j],0));}
+  function ideal(gate,r,fraction=1){
+    const n=axis(gate), angle=Math.PI*fraction,c=Math.cos(angle),s=Math.sin(angle);
+    const dot=n.reduce((v,a,i)=>v+a*r[i],0), cross=[-n[2]*r[1],n[2]*r[0]-n[0]*r[2],n[0]*r[1]];
+    return r.map((v,i)=>c*v+s*cross[i]+(1-c)*dot*n[i]);
+  }
+  const probes=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  function calculate(p){
+    const E=propagate(p), n=axis(p.gate);
+    let tr=0;
+    for(let i=0;i<3;i++) for(let j=0;j<3;j++) tr+=(2*n[i]*n[j]-(i===j?1:0))*E[i][j];
+    const fidelity=0.5+tr/6;
+    const stateFidelities=probes.map(r=>0.5*(1+ideal(p.gate,r).reduce((s,v,i)=>s+v*apply(E,r)[i],0)));
+    // No blanket clipping; only roundoff at the stated precision is tolerated.
+    if(!Number.isFinite(fidelity)||fidelity< -1e-10||fidelity>1+1e-10)throw Error('Unphysical numerical fidelity.');
+    const gamma1=1/(1000*p.t1), gamma2=1/(1000*p.t2);
+    return {fidelity,infidelity:1-fidelity,firstOrder:p.duration*(gamma1+2*gamma2)/6,gammaPhi:Math.max(0,gamma2-gamma1/2),E,stateFidelities};
+  }
+  return {calculate,propagate,apply,ideal,probes,validate,expm};
+});
+
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),M=globalThis.TransmonModel,colors=['#2774b8','#c37527','#07867e'];
+if(!M){$("status").textContent="The model script did not load. Reload this page in a normal browser.";return;}
+let completed=null, dirty=false;
+const params=()=>({gate:$('gate').value,t1:$('t1').valueAsNumber,t2:$('t2').valueAsNumber,duration:$('duration').valueAsNumber});
+function graph(canvas,series,{xmin,xmax,ymin,ymax,xlabel,ylabel,marker=null,formatY=v=>v.toFixed(1),formatX=v=>Number(v.toPrecision(3)).toString()}){
+  const box=canvas.getBoundingClientRect(),w=Math.max(240,box.width),h=Math.max(180,box.height),dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const c=canvas.getContext('2d');if(!c)return;c.scale(dpr,dpr);
+  const pad={l:68,r:16,t:14,b:42},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+  const X=x=>pad.l+(x-xmin)/(xmax-xmin)*pw,Y=y=>pad.t+(ymax-y)/(ymax-ymin)*ph;
+  c.lineWidth=1;c.font='11px system-ui';c.fillStyle='#627382';c.strokeStyle='#dce4e7';
+  for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4,py=Y(y);c.beginPath();c.moveTo(pad.l,py);c.lineTo(w-pad.r,py);c.stroke();c.textAlign='right';c.textBaseline='middle';c.fillText(formatY(y),pad.l-8,py);}
+  for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4,px=X(x);c.beginPath();c.moveTo(px,pad.t);c.lineTo(px,h-pad.b);c.stroke();c.textBaseline='top';c.textAlign='center';c.fillText(formatX(x),px,h-pad.b+6);}
+  c.textAlign='center';c.textBaseline='bottom';c.fillText(xlabel,pad.l+pw/2,h-1);
+  c.save();c.translate(12,pad.t+ph/2);c.rotate(-Math.PI/2);c.textBaseline='top';c.fillText(ylabel,0,0);c.restore();
+  c.save();c.beginPath();c.rect(pad.l,pad.t,pw,ph);c.clip();
+  for(const s of series){c.strokeStyle=s.color;c.lineWidth=s.dash?1.4:2.1;c.setLineDash(s.dash?[5,4]:[]);c.beginPath();s.points.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.stroke();}
+  if(marker){c.setLineDash([]);c.fillStyle='#102d41';c.beginPath();c.arc(X(marker[0]),Y(marker[1]),4,0,Math.PI*2);c.fill();}
+  c.restore();c.setLineDash([]);
+}
+function display(){
+  if(!completed)return;
+  const {p,trajectory,sweep,r}=completed;
+  const seq=[];for(let i=0;i<3;i++){seq.push({color:colors[i],points:trajectory.map(a=>[a.t,a.ideal[i]]),dash:true},{color:colors[i],points:trajectory.map(a=>[a.t,a.noisy[i]])});}
+  graph($('trajectory'),seq,{xmin:0,xmax:p.duration,ymin:-1.05,ymax:1.05,xlabel:'Pulse time (ns)',ylabel:'Bloch component',formatY:v=>v.toFixed(2)});
+  const hi=Math.max(...sweep.map(a=>Math.max(a.infidelity,a.firstOrder)),r.infidelity,1e-12)*1.08;
+  graph($('sweep'),[{color:colors[1],dash:true,points:sweep.map(a=>[a.duration,a.firstOrder])},{color:colors[2],points:sweep.map(a=>[a.duration,a.infidelity])}],{xmin:1,xmax:sweep[sweep.length-1].duration,ymin:0,ymax:hi,xlabel:'Pulse duration (ns)',ylabel:'Average infidelity',marker:[p.duration,r.infidelity],formatY:v=>v.toExponential(1)});
+}
+function run(){
+  if(!$("settings").reportValidity())return;
+  $("run").disabled=true;$("status").textContent="Computing propagator and sweep…";
+  try{
+    const p=params(),idx=Number($('probe').value),r=M.calculate(p),probe=M.probes[idx];
+    const trajectory=Array.from({length:101},(_,i)=>{const t=p.duration*(i/100);return {t,noisy:M.apply(M.propagate(p,t),probe),ideal:M.ideal(p.gate,probe,i/100)};});
+    const max=Math.min(1000,Math.max(10,4*p.duration));
+    const sweep=Array.from({length:101},(_,i)=>{const duration=1+(max-1)*i/100,v=M.calculate({...p,duration});return {duration,infidelity:v.infidelity,firstOrder:v.firstOrder};});
+    completed={p,probe:idx,r,trajectory,sweep};dirty=false;
+    $('fidelity').textContent=(100*r.fidelity).toFixed(5)+'%';$('infidelity').textContent=r.infidelity.toExponential(4);$('gamma').textContent=(1000*r.gammaPhi).toPrecision(4);
+    $('probes').replaceChildren(...r.stateFidelities.map((v,i)=>{const tr=document.createElement('tr');for(const t of [['+X','−X','+Y','−Y','+Z','−Z'][i],v.toFixed(9)]){const td=document.createElement('td');td.textContent=t;tr.append(td);}return tr;}));
+    $('error').hidden=true;$('status').textContent='Completed · '+p.gate+' gate · '+p.duration+' ns';$('export').disabled=false;try{display();}catch(plotError){$('status').textContent+=' · Plot unavailable: '+plotError.message;}
+  }catch(e){$('error').textContent=e.message;$('error').hidden=false;$('status').textContent=completed?'Invalid inputs · results show the last completed run':'Invalid inputs';dirty=true;$('export').disabled=true;}
+  finally{$("run").disabled=false;}
+}
+$('settings').addEventListener('submit',e=>{e.preventDefault();run();});
+$('settings').addEventListener('input',()=>{dirty=true;$('status').textContent='Inputs changed · previous results shown until Run simulation';$('export').disabled=true;});
+$('settings').addEventListener('invalid',()=>{$('error').textContent='Enter values within the displayed ranges.';$('error').hidden=false;$('status').textContent='Invalid inputs · previous results shown';$('export').disabled=true;},true);
+$('gate').addEventListener('change',()=>{$('duration').value=$('gate').value==='X'?20:30;});
+$('reset').addEventListener('click',()=>{$('gate').value='X';$('duration').value=20;$('t1').value=50;$('t2').value=80;$('probe').value=4;run();});
+$('export').addEventListener('click',()=>{if(!completed||dirty)return;const data={model:'two-level Markovian Lindblad, v0.2.1',units:{t1:'microseconds',t2:'microseconds',duration:'nanoseconds',gammaPhi:'inverse nanoseconds'},...completed};const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='transmon-fidelity-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+window.addEventListener('resize',()=>{try{display();}catch(e){console.warn(e);}});
+run();
+})();
+
+</script>
+</body></html>

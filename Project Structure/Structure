@@ -1,3 +1,8 @@
-src/transmon_fidelity/     # Core package
-scripts/                   # Executable scripts
-figures/                   # Generated plots
+src/transmon_fidelity/   Python Lindblad engine and plotting
+demo/                   Offline interactive browser simulator
+docs/                   Mathematical derivation and numerical evidence
+scripts/                Reproduction, cover generation, and smoke tests
+tests/                  Python and JavaScript regression tests
+assets/                 Model-generated repository cover
+figures/                Regenerated numerical plots
+VALIDATION.md           Tested scope and limitations

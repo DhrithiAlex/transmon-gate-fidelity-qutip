@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from .physics import GATE_DURATION_X, GATE_DURATION_H
@@ -6,7 +7,7 @@ from .plotting import plot_fidelity_heatmap
 
 def main():
     print("=" * 65)
-    print("  Transmon Gate Fidelity Simulation  (QuTiP / Lindblad)")
+    print("  Transmon Gate Fidelity Simulation  (SciPy / Lindblad)")
     print("=" * 65)
 
     # Single point demo
@@ -33,11 +34,12 @@ def main():
                     F[i, j] = average_gate_fidelity(gate, T1, T2)
         plot_fidelity_heatmap(F, T1_vals, T2_vals, gate, ax)
 
-    plt.suptitle('Average Gate Fidelity across $(T_1, T_2)$ plane\nTransmon qubit — Lindblad master equation (QuTiP)', 
+    plt.suptitle('Model average gate infidelity across $(T_1, T_2)$ plane\nTransmon qubit — Lindblad master equation (SciPy)', 
                  fontsize=14, y=1.02)
     plt.tight_layout()
+    Path('figures').mkdir(exist_ok=True)
     plt.savefig('figures/fidelity_heatmap.png', dpi=200, bbox_inches='tight')
     print("\n✅ Saved: figures/fidelity_heatmap.png")
-    plt.show()
+    plt.close(fig)
 
     print("\nSimulation completed successfully!")

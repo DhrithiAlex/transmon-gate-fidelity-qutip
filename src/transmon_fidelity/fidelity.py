@@ -1,18 +1,12 @@
 import numpy as np
-import qutip as qt
-from .simulation import simulate_channel
+from .simulation import simulate_channel,PROBE_STATES
 from .physics import ideal_unitary
 
-def average_gate_fidelity(gate: str, T1: float, T2: float) -> float:
-    """Compute average gate fidelity."""
-    U = ideal_unitary(gate)
-    output_states = simulate_channel(gate, T1, T2)
+def six_state_average(unitary,output_states):
+    if len(output_states)!=6:raise ValueError("six Pauli eigenstate outputs required")
+    # Pure ideal outputs: overlap is fidelity. Six Pauli eigenstates are a qubit 2-design.
+    vals=[np.trace(unitary@rho@unitary.conj().T@out).real for rho,out in zip(PROBE_STATES,output_states)]
+    return float(np.mean(vals))
 
-    fid_sum = 0.0
-    for rho_in, rho_out in zip(PROBE_STATES, output_states):
-        rho_ideal = U * rho_in * U.dag()
-        fid_sum += (qt.fidelity(rho_ideal, rho_out) ** 2)
-
-    F_e = fid_sum / len(PROBE_STATES)
-    F_avg = (2 * F_e + 1) / 3
-    return float(np.real(F_avg))
+def average_gate_fidelity(gate,T1,T2,backend="scipy",duration=None):
+    return six_state_average(ideal_unitary(gate),simulate_channel(gate,T1,T2,backend=backend,duration=duration))
