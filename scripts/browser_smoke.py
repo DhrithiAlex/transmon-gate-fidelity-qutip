@@ -16,6 +16,10 @@ def main():
         assert page.locator("#export").is_disabled()
         page.click("button[type=submit]")
         assert page.locator("#fidelity").inner_text()=="99.97751%"
+        page.locator("#duration").fill("19.732")
+        page.click("button[type=submit]")
+        assert "19.732 ns" in page.locator("#status").inner_text()
+        assert page.locator("#export").is_enabled()
         page.locator("#t2").fill("101")
         page.click("button[type=submit]")
         assert "Physical constraint" in page.locator("#error").inner_text()
@@ -32,5 +36,12 @@ def main():
         assert page.locator("#trajectory").evaluate("(c)=>c.width>0 && c.height>0")
         assert not errors,errors
         print("Chromium UI smoke: baseline, H gate, stale-state handling, rejected unphysical input, reset, exact JSON export, three viewport widths and canvas rendering passed.")
+        page.goto((ROOT/"demo"/"standalone.html").as_uri())
+        page.get_by_text("Completed · X gate · 20 ns").wait_for()
+        page.select_option("#gate","H")
+        page.click("button[type=submit]")
+        assert page.locator("#fidelity").inner_text()=="99.97751%"
+        assert not errors,errors
+        print("Single-file HTML Run button passed.")
         browser.close()
 if __name__=="__main__":main()

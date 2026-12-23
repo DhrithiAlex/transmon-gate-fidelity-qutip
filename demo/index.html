@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="model.js"></script><script defer src="app.js"></script>
 </head>
-<body>
-<header><div class="topline"><span class="brand">QUANTUM CONTROL / COMPUTATIONAL LAB</span><span class="version">Model v0.2</span></div>
+<body><noscript><div style="padding:18px;background:#ffe4ae;color:#332400">This preview cannot execute the model. Open the hosted lab in a JavaScript-enabled browser.</div></noscript>
+<header><div class="topline"><span class="brand">QUANTUM CONTROL / COMPUTATIONAL LAB</span><span class="version">Model v0.2.1</span></div>
 <h1>Transmon Gate Fidelity</h1><p>Explore relaxation, dephasing and driven single-qubit gate errors in a two-level Lindblad model.</p></header>
 <main>
 <section class="workspace">
@@ -20,12 +20,12 @@
 <div class="constraint">Physical constraint: 0 &lt; T₂ ≤ 2T₁</div>
 <label for="probe">Initial state for trajectory</label><select id="probe"><option value="4">|0⟩ · +Z</option><option value="5">|1⟩ · −Z</option><option value="0">|+⟩ · +X</option><option value="1">|−⟩ · −X</option><option value="2">|+i⟩ · +Y</option><option value="3">|−i⟩ · −Y</option></select>
 <div id="error" role="alert" hidden></div>
-<button class="primary" type="submit">Run simulation</button><button type="button" class="secondary" id="reset">Reset defaults</button>
+<button class="primary" id="run" type="submit" disabled>Run simulation</button><button type="button" class="secondary" id="reset">Reset defaults</button>
 </form>
 <p class="small">Durations rescale the drive to implement the same ideal π rotation. Coherence times are model inputs, not device measurements.</p>
 </aside>
 <div class="results">
-<div id="status" role="status" aria-live="polite">Ready</div>
+<div id="status" role="status" aria-live="polite">Starting JavaScript engine… If this message stays here, open the hosted lab in a browser with JavaScript enabled.</div>
 <div class="metrics">
 <div class="card metric"><span>Average gate fidelity</span><strong id="fidelity">—</strong><small>Six-state / Haar average</small></div>
 <div class="card metric"><span>Average infidelity</span><strong id="infidelity">—</strong><small>1 − F<sub>avg</sub></small></div>
@@ -33,7 +33,7 @@
 </div>
 <div class="card figure"><div class="figure-title"><div><h2>Driven Bloch trajectory</h2><p>Noisy states along the selected pulse; dashed lines indicate the ideal rotation.</p></div></div><canvas id="trajectory" height="250" role="img" aria-label="Bloch x y z components versus pulse time"></canvas><div class="legend"><span class="x">● X</span><span class="y">● Y</span><span class="z">● Z</span><span>– – ideal</span></div></div>
 <div class="card figure"><h2>Decoherence-limited error vs pulse duration</h2><p>Same target gate, fixed T₁ and T₂; changing pulse length changes drive strength.</p><canvas id="sweep" height="230" role="img" aria-label="Average infidelity versus pulse duration"></canvas><div class="legend"><span class="z">● Exact propagator</span><span class="y">– – First-order short-time approximation</span></div></div>
-<div class="card"><div class="tablehead"><h2>Six-state fidelity</h2><button id="export" class="secondary" type="button">Export JSON</button></div><div class="tablewrap"><table><thead><tr><th>Probe</th><th>Output overlap</th></tr></thead><tbody id="probes"></tbody></table></div></div>
+<div class="card"><div class="tablehead"><h2>Six-state fidelity</h2><button id="export" class="secondary" type="button" disabled>Export JSON</button></div><div class="tablewrap"><table><thead><tr><th>Probe</th><th>Output overlap</th></tr></thead><tbody id="probes"></tbody></table></div></div>
 </div></section>
 <section class="card theory"><h2>Model scope</h2><p>The calculation evolves a qubit density operator under a constant rotating-frame Hamiltonian, energy relaxation and Markovian pure dephasing. It evaluates the full affine Bloch propagator via a matrix exponential and averages the six Pauli eigenstate overlaps. See the repository's mathematical derivation and independent SciPy verification.</p><p><strong>Not a hardware prediction:</strong> leakage, anharmonicity, control imperfections, thermal excitation, non-Markovian noise and calibration uncertainty are excluded. The short-time approximation is only a comparison, not a bound for longer pulses.</p></section>
 </main><footer>Transmon Gate Fidelity · Synthetic computational demonstration · Dhrithi Maria</footer>

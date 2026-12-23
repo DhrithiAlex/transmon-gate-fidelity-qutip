@@ -59,3 +59,8 @@ For the independent QuTiP parity check, additionally install the optional backen
 The transmon is approximated by a driven two-level system with zero-temperature Markovian relaxation and pure dephasing. Real-device accuracy requires finite-anharmonicity/leakage modelling, calibrated control pulses, thermal populations, noise characterization and experimental validation. This is an implementation of established physics, not a claim of a novel fidelity theorem. Generative AI assistance was used in code, documentation and numerical review.
 
 **Author:** Dhrithi Maria
+
+
+### Browser access and single-file fallback (v0.2.1 interface)
+
+Open `demo/index.html` in a normal JavaScript-enabled browser, or download `demo/standalone.html` and open it directly (no local server). Some document/file previews block JavaScript and can display the controls without running the engine. A startup notice distinguishes that case. Decimal pulse durations, numerical results independent of plotting, invalid inputs, and the standalone Run button are checked by the browser smoke test. Regenerate the standalone version using `python scripts/build_standalone.py`. The physical model remains unchanged.
